@@ -40,12 +40,16 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="product-card__footer">
-          <strong>{formatPrice(product.price)}</strong>
+          <div className="product-card__price-block">
+            <strong>{formatPrice(product.price)}</strong>
+            <span>Atendimento oficial e consultivo</span>
+          </div>
+
           <div className="product-card__actions">
+            <AddToCartButton product={product} label="Adicionar ao pedido" />
             <Link className="button button--small button--ghost" href={`/produto/${product.slug}`}>
-              Ver produto
+              Ver detalhes
             </Link>
-            <AddToCartButton product={product} />
           </div>
         </div>
       </div>

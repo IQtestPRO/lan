@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import { HeroCarousel } from "@/components/hero-carousel";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { HeroCarousel } from "@/components/hero-carousel";
 import { ProductCard } from "@/components/product-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -29,32 +29,33 @@ export function HomePage() {
         <section className="hero section">
           <div className="hero__copy">
             <span className="eyebrow">Gold Premium Series</span>
-            <h1>Nova versão da landing com mais sofisticação, clareza e velocidade.</h1>
+            <h1>Catálogo premium com prova visível e caminho curto para atendimento oficial.</h1>
             <p>
-              A experiência foi reconstruída a partir do deploy atual, com estrutura tipada,
-              ativos locais e uma jornada visual mais forte para produtos, prova de qualidade e
-              conversão.
+              A nova fase aprofunda a linguagem preta e dourada, reduz ruído mobile e aproxima a
+              decisão de compra da certificação, da autenticidade e do fechamento consultivo.
             </p>
 
             <div className="button-row">
-              <a className="button" href="#produtos">
-                Explorar produtos
-              </a>
               <a
-                className="button button--ghost"
-                href={createWhatsAppLink("Olá! Gostaria de atendimento para a linha Gold Premium.")}
+                className="button"
+                href={createWhatsAppLink(
+                  "Olá! Quero solicitar atendimento oficial para a linha Gold Premium."
+                )}
                 target="_blank"
                 rel="noreferrer"
               >
-                Atendimento oficial
+                Solicitar atendimento oficial
+              </a>
+              <a className="button button--ghost" href="#produtos">
+                Explorar produtos
               </a>
             </div>
 
             <div className="metric-grid">
               {heroMetrics.map((metric) => (
                 <div key={metric.label} className="metric-card">
-                  <strong>{metric.value}</strong>
                   <span>{metric.label}</span>
+                  <strong>{metric.value}</strong>
                 </div>
               ))}
             </div>
@@ -63,13 +64,25 @@ export function HomePage() {
           <HeroCarousel slides={heroSlides} />
         </section>
 
+        <section className="section section--tight">
+          <div className="proof-strip" aria-label="Pontos de prova">
+            {whyHighlights.map((item) => (
+              <article key={item.title} className="proof-card">
+                <span>{item.title}</span>
+                <strong>{"subtitle" in item ? item.subtitle : "Atendimento consultivo"}</strong>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="section" id="produtos">
           <div className="section-heading">
             <span className="eyebrow">Catálogo principal</span>
-            <h2>Nossos produtos em uma grade mais clara e orientada à decisão.</h2>
+            <h2>Cards mais estáveis para comparar linha, preço, prova e próximo passo.</h2>
             <p>
-              Os cards foram reorganizados para destacar linha, preço, confiança visual e acesso
-              rápido à ficha completa de cada produto.
+              A grade foi reorganizada para manter leitura consistente em desktop e mobile, com
+              detalhes claros, CTA primário direto e aprofundamento rápido por produto.
             </p>
           </div>
 
@@ -83,10 +96,10 @@ export function HomePage() {
         <section className="section" id="processos">
           <div className="section-heading">
             <span className="eyebrow">Audiovisual</span>
-            <h2>Processos e bastidores apresentados como prova de qualidade.</h2>
+            <h2>Processos e bastidores usados como bloco de prova antes da conversão.</h2>
             <p>
-              O conteúdo audiovisual continua na jornada, agora com cards maiores, leitura mais
-              direta e acesso imediato aos vídeos.
+              Os vídeos seguem como apoio de autenticidade, agora encaixados em cards maiores e
+              mais próximos do restante da narrativa premium.
             </p>
           </div>
 
@@ -116,10 +129,10 @@ export function HomePage() {
         <section className="section">
           <div className="section-heading">
             <span className="eyebrow">Pilares da marca</span>
-            <h2>Qualidade, autenticidade e tecnologia em um bloco editorial mais forte.</h2>
+            <h2>Qualidade, autenticidade e tecnologia em uma leitura mais editorial.</h2>
             <p>
-              Em vez de repetir informação, a nova composição reforça os pilares principais em um
-              layout mais editorial e respirado.
+              A narrativa foi comprimida em blocos mais fortes para conectar atributo de marca,
+              estrutura fabril e contexto de confiança sem repetir argumentos.
             </p>
           </div>
 
@@ -174,9 +187,21 @@ export function HomePage() {
                 ))}
               </div>
 
-              <a className="button" href="/certificacao">
-                Ver página de certificação
-              </a>
+              <div className="button-row">
+                <a className="button" href="/certificacao">
+                  Ver página de certificação
+                </a>
+                <a
+                  className="button button--ghost"
+                  href={createWhatsAppLink(
+                    "Olá! Quero validar a certificação GMP apresentada na landing."
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Validar com atendimento
+                </a>
+              </div>
             </div>
 
             <div className="feature-banner__image">
@@ -193,10 +218,10 @@ export function HomePage() {
         <section className="section" id="faq">
           <div className="section-heading">
             <span className="eyebrow">Perguntas frequentes</span>
-            <h2>Respostas mais fáceis de escanear e mais próximas do CTA principal.</h2>
+            <h2>Respostas curtas e próximas do CTA final para reduzir fricção.</h2>
             <p>
-              A seção foi simplificada com foco em leitura rápida, abertura sem dependência de
-              bibliotecas extras e acesso direto ao atendimento.
+              A seção continua simples de escanear, mas agora reforça o handoff consultivo como
+              próximo passo natural ao fim da leitura.
             </p>
           </div>
 
@@ -216,4 +241,3 @@ export function HomePage() {
     </>
   );
 }
-

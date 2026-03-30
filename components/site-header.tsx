@@ -8,9 +8,16 @@ type SiteHeaderProps = {
   compact?: boolean;
 };
 
+const navigationLinks = [
+  { href: "/#produtos", label: "Produtos" },
+  { href: "/#processos", label: "Processos" },
+  { href: "/certificacao", label: "Certificação" },
+  { href: "/#faq", label: "FAQ" },
+];
+
 export function SiteHeader({ compact = false }: SiteHeaderProps) {
   return (
-    <header className="site-header">
+    <header className={`site-header ${compact ? "site-header--compact" : ""}`}>
       <div className="site-header__inner">
         <Link className="brand-lockup" href="/">
           <Image
@@ -27,24 +34,35 @@ export function SiteHeader({ compact = false }: SiteHeaderProps) {
         </Link>
 
         <nav className="site-nav" aria-label="Navegação principal">
-          <Link href="/#produtos">Produtos</Link>
-          <Link href="/#processos">Processos</Link>
-          <Link href="/certificacao">Certificação</Link>
-          <Link href="/#faq">FAQ</Link>
+          {navigationLinks.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="site-header__actions">
-          <CartButton />
+          <CartButton className="cart-button--header" />
           <a
-            className={`button button--ghost ${compact ? "button--compact" : ""}`}
-            href={createWhatsAppLink("Olá! Gostaria de falar com um especialista sobre a linha Gold Premium.")}
+            className={`button button--ghost button--header ${compact ? "button--compact" : ""}`}
+            href={createWhatsAppLink(
+              "Olá! Gostaria de falar com o atendimento oficial da linha Gold Premium."
+            )}
             target="_blank"
             rel="noreferrer"
           >
-            Fale com um especialista
+            Atendimento
           </a>
         </div>
       </div>
+
+      <nav className="site-header__rail" aria-label="Atalhos principais">
+        {navigationLinks.map((link) => (
+          <Link key={link.href} className="anchor-chip" href={link.href}>
+            {link.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }
